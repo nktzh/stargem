@@ -1,0 +1,22 @@
+[package]
+name = "auth"
+description = "Stargem auth: вход по magic link, выдача JWT и refresh-токенов."
+edition.workspace = true
+version.workspace = true
+publish.workspace = true
+
+[dependencies]
+stargem-common.workspace = true
+axum.workspace = true
+tokio.workspace = true
+sea-orm.workspace = true
+sea-orm-migration.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tracing.workspace = true
+uuid.workspace = true
+chrono.workspace = true
+
+[dev-dependencies]
+tower.workspace = true
+http-body-util.workspace = true

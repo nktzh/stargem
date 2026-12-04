@@ -1,0 +1,22 @@
+# JS/TS
+node_modules/
+.next/
+.turbo/
+dist/
+out/
+coverage/
+*.tsbuildinfo
+
+# Rust
+target/
+
+# Claude Code
+.claude/
+CLAUDE.md
+CLAUDE.local.md
+
+# ОС и редакторы
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

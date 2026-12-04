@@ -1,0 +1,172 @@
+# Реестр провайдеров и моделей ai-gateway.
+#
+# Добавить нейросеть:
+#   1. Если провайдер новый — секция [[providers]] с OpenAI-совместимым API и именем
+#      переменной окружения, где лежит ключ (сам ключ — только в .env, не здесь).
+#   2. Секция [[models]]: `id` — идентификатор в Stargem (латиница, цифры, - _ .),
+#      `upstream` — имя модели у провайдера. Для NVIDIA его видно на странице модели
+#      build.nvidia.com или в списке GET https://integrate.api.nvidia.com/v1/models.
+#   3. Перезапустить ai-gateway: модель зарегистрируется в маркете и появится в клиенте.
+#
+# Модель без ключа провайдера видна в списке как недоступная.
+
+[[providers]]
+id = "nvidia"
+name = "NVIDIA"
+kind = "openai"                                  # OpenAI-совместимый Chat Completions API
+base_url = "https://integrate.api.nvidia.com/v1"
+api_key_env = "NVIDIA_API_KEY"
+
+[[models]]
+id = "kimi-k3.1-pro"
+name = "Kimi K3.1 Pro"
+provider = "nvidia"
+upstream = "moonshotai/kimi-k3.1-pro"
+lab_id = "moonshot"
+lab_name = "Moonshot AI"
+purpose = "Многошаговые задачи агента и большие изменения"
+context_tokens = 256000
+price_rub_per_million = 900
+free = false
+tools = true
+max_tokens = 8192
+
+[[models]]
+id = "mistral-large-4"
+name = "Mistral Large 4"
+provider = "nvidia"
+upstream = "mistralai/mistral-large-4-1t-a52b"
+lab_id = "mistral"
+lab_name = "Mistral AI"
+purpose = "Написание кода и рефакторинг"
+context_tokens = 128000
+price_rub_per_million = 700
+free = false
+tools = true
+max_tokens = 8192
+
+[[models]]
+id = "nemotron-3-ultra"
+name = "Nemotron 3 Ultra"
+provider = "nvidia"
+upstream = "nvidia/nemotron-3-ultra-550b-a55b"
+lab_id = "nvidia"
+lab_name = "NVIDIA"
+purpose = "Сложные задачи и проектирование архитектуры"
+context_tokens = 128000
+price_rub_per_million = 1200
+free = false
+tools = true
+max_tokens = 8192
+
+[[models]]
+id = "glm-5.3-flash"
+name = "GLM 5.3 Flash"
+provider = "nvidia"
+upstream = "z-ai/glm-5.3-flash"
+lab_id = "zai"
+lab_name = "Z.ai"
+purpose = "Быстрые правки и ответы на вопросы"
+context_tokens = 128000
+price_rub_per_million = 0
+free = true
+tools = true
+max_tokens = 4096
+
+[[models]]
+id = "nemotron-3.5-lightning"
+name = "Nemotron 3.5 Lightning"
+provider = "nvidia"
+upstream = "nvidia/nemotron-3.5-lightning-30b-a3b"
+lab_id = "nvidia"
+lab_name = "NVIDIA"
+purpose = "Быстрые правки и тесты"
+context_tokens = 128000
+price_rub_per_million = 0
+free = true
+tools = true
+max_tokens = 4096
+
+[[models]]
+id = "minimax-m3.1-flash"
+name = "MiniMax M3.1 Flash"
+provider = "nvidia"
+upstream = "minimaxai/minimax-m3.1-flash"
+lab_id = "minimax"
+lab_name = "MiniMax"
+purpose = "Многошаговые задачи агента"
+context_tokens = 128000
+price_rub_per_million = 0
+free = true
+tools = true
+max_tokens = 4096
+
+[[models]]
+id = "step-5-preview"
+name = "Step 5 Preview"
+provider = "nvidia"
+upstream = "stepfun-ai/step-5-preview"
+lab_id = "stepfun"
+lab_name = "StepFun"
+purpose = "Написание кода и рефакторинг"
+context_tokens = 128000
+price_rub_per_million = 0
+free = true
+tools = true
+max_tokens = 4096
+
+[[models]]
+id = "inkling-2-small"
+name = "Inkling 2 Small"
+provider = "nvidia"
+upstream = "thinkingmachines/inkling-2-small"
+lab_id = "thinkingmachines"
+lab_name = "Thinking Machines"
+purpose = "Ответы на вопросы по коду"
+context_tokens = 128000
+price_rub_per_million = 0
+free = true
+tools = true
+max_tokens = 4096
+
+[[models]]
+id = "laguna-xs-2.1"
+name = "Laguna XS 2.1"
+provider = "nvidia"
+upstream = "poolside/laguna-xs-2.1"
+lab_id = "poolside"
+lab_name = "Poolside"
+purpose = "Быстрые правки и тесты"
+context_tokens = 128000
+price_rub_per_million = 0
+free = true
+tools = true
+max_tokens = 4096
+
+[[models]]
+id = "nemotron-3-nano-omni"
+name = "Nemotron 3 Nano Omni"
+provider = "nvidia"
+upstream = "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning"
+lab_id = "nvidia"
+lab_name = "NVIDIA"
+purpose = "Анализ логов и отладка"
+context_tokens = 128000
+price_rub_per_million = 0
+free = true
+tools = true
+max_tokens = 4096
+
+[[models]]
+id = "nemotron-3.5-bolt"
+name = "Nemotron 3.5 Bolt"
+provider = "nvidia"
+upstream = "nvidia/nemotron-3.5-bolt-e4b"
+lab_id = "nvidia"
+lab_name = "NVIDIA"
+purpose = "Автодополнение и мелкие правки"
+context_tokens = 32000
+price_rub_per_million = 0
+free = true
+tools = true
+max_tokens = 2048

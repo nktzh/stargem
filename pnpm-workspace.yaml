@@ -1,0 +1,13 @@
+# Только JS/TS-приложения и пакеты.
+# Rust-сервисы (backend/*) сюда не добавляются — они в Cargo workspace backend/Cargo.toml.
+# desktop/ — Electron + TypeScript (docs/decisions/0006).
+packages:
+  - "frontend"
+  - "desktop"
+  - "shared/*"
+
+# Пакеты, которым разрешены install-скрипты: бинарник Electron, esbuild, нативный терминал.
+allowBuilds:
+  electron: true
+  esbuild: true
+  node-pty: true

@@ -1,0 +1,75 @@
+# Локальная координация сервисов Stargem.
+# Postgres 17 — один контейнер, отдельная база на сервис (docs/decisions/0007).
+# Production-развёртывание каждого сервиса независимо и не опирается на этот файл.
+#
+#   docker compose up -d postgres          — только БД (сервисы запускаются через cargo run)
+#   docker compose up -d --build           — БД и все три сервиса в контейнерах
+#
+# Переменные берутся из .env в корне (шаблон — .env.example).
+
+services:
+  postgres:
+    image: postgres:17
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-stargem}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-stargem}
+      POSTGRES_DB: postgres
+    ports:
+      - "${POSTGRES_PORT:-5433}:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+      - ./infrastructure/docker/postgres/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-stargem}"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  auth:
+    build:
+      context: ./backend
+      dockerfile: auth/Dockerfile
+    depends_on:
+      postgres: { condition: service_healthy }
+    environment:
+      AUTH_DATABASE_URL: postgres://${POSTGRES_USER:-stargem}:${POSTGRES_PASSWORD:-stargem}@postgres:5432/stargem_auth
+      AUTH_PUBLIC_URL: ${AUTH_PUBLIC_URL:-http://localhost:8081}
+      JWT_SECRET: ${JWT_SECRET:?задайте JWT_SECRET в .env}
+      RUST_LOG: ${RUST_LOG:-info,sqlx=warn,sea_orm=warn}
+    ports:
+      - "8081:8081"
+
+  market:
+    build:
+      context: ./backend
+      dockerfile: market/Dockerfile
+    depends_on:
+      postgres: { condition: service_healthy }
+    environment:
+      MARKET_DATABASE_URL: postgres://${POSTGRES_USER:-stargem}:${POSTGRES_PASSWORD:-stargem}@postgres:5432/stargem_market
+      JWT_SECRET: ${JWT_SECRET:?задайте JWT_SECRET в .env}
+      SERVICE_API_KEY: ${SERVICE_API_KEY:?задайте SERVICE_API_KEY в .env}
+      RUST_LOG: ${RUST_LOG:-info,sqlx=warn,sea_orm=warn}
+    ports:
+      - "8082:8082"
+
+  ai-gateway:
+    build:
+      context: ./backend
+      dockerfile: ai-gateway/Dockerfile
+    depends_on:
+      postgres: { condition: service_healthy }
+      market: { condition: service_started }
+    environment:
+      AI_DATABASE_URL: postgres://${POSTGRES_USER:-stargem}:${POSTGRES_PASSWORD:-stargem}@postgres:5432/stargem_ai
+      AI_MARKET_URL: http://market:8082
+      JWT_SECRET: ${JWT_SECRET:?задайте JWT_SECRET в .env}
+      SERVICE_API_KEY: ${SERVICE_API_KEY:?задайте SERVICE_API_KEY в .env}
+      NVIDIA_API_KEY: ${NVIDIA_API_KEY:-}
+      RUST_LOG: ${RUST_LOG:-info,sqlx=warn,sea_orm=warn}
+    ports:
+      - "8083:8083"
+
+volumes:
+  postgres-data:

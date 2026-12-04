@@ -1,0 +1,6 @@
+{
+  "name": "stargem",
+  "private": true,
+  "description": "Корневые JS/TS-команды Stargem. Rust-сервисы собираются через Cargo в backend/.",
+  "scripts": {}
+}
